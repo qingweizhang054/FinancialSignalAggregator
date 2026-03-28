@@ -1,0 +1,63 @@
+[project]
+name = "financialsignalaggregator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.135.2",
+    "grpcio>=1.78.0",
+    "grpcio-tools>=1.78.0",
+    "uvicorn>=0.42.0",
+]
+
+
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+# 忽略文件
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist"
+]
+
+# ----------------------
+# LINT 规则
+# ----------------------
+[tool.ruff.lint]
+
+# 规则选择(核心)
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes(最重要)
+    "I",   # import 排序
+    "B",   # bugbear(非常推荐)
+    "C4",  # 简化代码
+    "UP",  # python 升级建议
+]
+
+# 忽略一些过于严格的规则
+ignore = [
+    "E501",  # 行长度(交给 formatter)
+]
+
+# 自动修复
+fixable = ["ALL"]
+
+# ----------------------
+# FORMAT(替代 Black)
+# ----------------------
+[tool.ruff.format]
+
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
