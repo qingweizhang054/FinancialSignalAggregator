@@ -1,9 +1,10 @@
 import asyncio
-from concurrent import futures
 
 import grpc
-from app.protos import signal_pb2_grpc, signal_pb2
+
+from app.protos import signal_pb2, signal_pb2_grpc
 from app.services.aggregator import get_signal
+
 
 class SignalService(signal_pb2_grpc.SignalAggregatorServicer):
     async def GetSignal(self, request, context):
@@ -15,7 +16,7 @@ class SignalService(signal_pb2_grpc.SignalAggregatorServicer):
 async def serve():
     server = grpc.aio.server()
     signal_pb2_grpc.add_SignalAggregatorServicer_to_server(SignalService(), server)
-    server.add_insecure_port('[::]:50051')
+    server.add_insecure_port("[::]:50051")
     await server.start()
     print("gRPC server listening on port 50051")
     await server.wait_for_termination()

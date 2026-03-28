@@ -22,7 +22,6 @@ dev = [
 line-length = 88
 target-version = "py312"
 
-# 忽略文件
 exclude = [
     ".git",
     "__pycache__",
@@ -30,34 +29,35 @@ exclude = [
     "dist"
 ]
 
-# ----------------------
-# LINT 规则
-# ----------------------
 [tool.ruff.lint]
-
-# 规则选择(核心)
 select = [
-    "E",   # pycodestyle errors
-    "F",   # pyflakes(最重要)
-    "I",   # import 排序
-    "B",   # bugbear(非常推荐)
-    "C4",  # 简化代码
-    "UP",  # python 升级建议
+    "E",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
+    "D",    # docstring
+    "SIM",  # simplify
+    "TCH",  # typing
 ]
 
-# 忽略一些过于严格的规则
 ignore = [
-    "E501",  # 行长度(交给 formatter)
+    "E501",
 ]
 
-# 自动修复
 fixable = ["ALL"]
 
-# ----------------------
-# FORMAT(替代 Black)
-# ----------------------
 [tool.ruff.format]
-
 quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["financialsignalaggregator"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

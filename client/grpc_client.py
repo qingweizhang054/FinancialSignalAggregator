@@ -11,9 +11,7 @@ def run():
 
     try:
         response = stub.GetSignal(request)
-        print(
-            f"Received signal: {response.signal} for symbol {request.symbol}"
-        )
+        print(f"Received signal: {response.signal} for symbol {request.symbol}")
     except grpc.RpcError as e:
         print(f"RPC failed: {e.code()} - {e.details()}")
 
